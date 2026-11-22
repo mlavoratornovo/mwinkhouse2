@@ -31,7 +31,7 @@ class DettaglioColloquioImmobile extends StatefulWidget {
 class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile> {
 
   List<TipologiaColloquio> tipoColloquio = [];
-
+  late Colloquio _colloquio;
   final TextEditingController _tECDataInserimento = TextEditingController();
 
   final _formKey = GlobalKey<FormState>();
@@ -53,8 +53,19 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
   }
 
   @override
+  void initState() {
+    super.initState();
+    // Se il colloquio è null, ne creiamo uno nuovo, altrimenti usiamo quello passato
+    _colloquio = widget.colloquio ?? Colloquio();
+
+    // Inizializziamo i dati base se necessario
+    _colloquio.dataColloquio ??= DateTime.now();
+    _tECDataInserimento.text = _colloquio.dataColloquio.toString();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    _tECDataInserimento.text = ((widget.colloquio!= null)?widget.colloquio?.dataColloquio.toString():"")!;
+    //_tECDataInserimento.text = ((widget.colloquio!= null)?widget.colloquio?.dataColloquio.toString():"")!;
     return Scaffold(
         appBar: AppBar(
           // Here we take the value from the MyHomePage object that was created by
@@ -98,10 +109,10 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                             isExpanded: true,
                             hint: const Text('Tipologia Colloquio'),
                             validator: (value) => value == null ? 'Tipologia colloquio obbligatorio' : null,
-                            initialValue: widget.colloquio?.tipologiaColloquio.target,
+                            initialValue: _colloquio.tipologiaColloquio.target,
                             onChanged: (TipologiaColloquio? newValue) {
                               setState(() {
-                                widget.colloquio?.tipologiaColloquio.target = newValue;
+                                _colloquio.tipologiaColloquio.target = newValue;
                               });
                             },
                             items: widget.tipoColloquio.map((TipologiaColloquio tipologiaColloquio) {
@@ -137,16 +148,16 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                             ),
                             validator:  (value) {
                               if (value == null || value.isEmpty) {
-                                if (widget.colloquio?.luogoIncontro == null){
+                                if (_colloquio.luogoIncontro == null){
                                   return 'Luogo incontro obbligatorio';
                                 }
                               }
                               return null;
                             },
                             onChanged: (text) {
-                              widget.colloquio?.luogoIncontro = text;
+                              _colloquio.luogoIncontro = text;
                             },
-                            initialValue: widget.colloquio?.luogoIncontro ?? "",
+                            initialValue: _colloquio.luogoIncontro ?? "",
                           ),
                           TextFormField(
                             maxLines: 5,
@@ -155,9 +166,9 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                                 labelText: "Descrizione"
                             ),
                             onChanged: (text) {
-                              widget.colloquio?.descrizione = text;
+                              _colloquio.descrizione = text;
                             },
-                            initialValue: widget.colloquio?.descrizione ?? "",
+                            initialValue: _colloquio.descrizione ?? "",
                           ),
                           TextFormField(
                             maxLines: 5,
@@ -166,9 +177,9 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                                 labelText: "Agenzia"
                             ),
                             onChanged: (text) {
-                              widget.colloquio?.commentoAgenzia = text;
+                              _colloquio.commentoAgenzia = text;
                             },
-                            initialValue: widget.colloquio?.commentoAgenzia,
+                            initialValue: _colloquio.commentoAgenzia,
                           ),
                           TextFormField(
                             maxLines: 5,
@@ -177,9 +188,9 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                                 labelText: "Cliente"
                             ),
                             onChanged: (text) {
-                              widget.colloquio?.commentoCliente = text;
+                              _colloquio.commentoCliente = text;
                             },
-                            initialValue: widget.colloquio?.commentoCliente,
+                            initialValue: _colloquio.commentoCliente,
                           ),
                           Divider(
                             color: Colors.grey,       // Colore della linea
@@ -189,7 +200,7 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                             height: 40,              // Spazio totale (incluso il vuoto sopra/sotto) occupato dal widget
                           ),
                           Text('Anagrafiche'),
-                          for (var anagrafica in widget.colloquio!.anagrafiche)
+                          for (var anagrafica in _colloquio.anagrafiche)
                             Row(
                               children: [
                                 Expanded(
@@ -201,7 +212,9 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                                 IconButton(
                                   icon: const Icon(Icons.delete, color: Colors.red),
                                   onPressed: () {
-                                    widget.colloquio?.anagrafiche.remove(anagrafica);
+                                    setState(() {
+                                      _colloquio.anagrafiche.remove(anagrafica);
+                                    });
                                   },
                                 ),
                               ],
@@ -222,19 +235,23 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
               heroTag: "Salva",
               onPressed:() async {
                 if (_formKey.currentState!.validate()) {
-                  bool findit = false;
-                  for (var colloquio in widget.immobile.colloqui) {
-                    if (colloquio.codColloquio == widget.colloquio?.codColloquio){
-                      findit = true;
-                    }
+                  bool giaPresente = widget.immobile.colloqui.any((c) =>
+                  (c.codColloquio != 0 && c.codColloquio == _colloquio.codColloquio) || (c == _colloquio)
+                  );
+                  objectbox.putColloquio(_colloquio);
+                  if (!giaPresente) {
+                    //int result = ;
+                    widget.immobile.colloqui.add(_colloquio);
                   }
-                  if (!findit) {
-                    widget.immobile.colloqui.add(widget.colloquio ?? Colloquio());
-                  }
-                  objectbox.addImmobile(widget.immobile ?? Immobile());
-                  Navigator.of(context).pushAndRemoveUntil(MaterialPageRoute(
-                      builder: (context) => DettaglioImmobile(immobile: widget.immobile,)
-                  ),  (r){return false;});
+
+                  // Salvataggio a cascata: salvando l'immobile, ObjectBox salva il colloquio
+                  // e tutte le sue relazioni (Anagrafiche)
+                  objectbox.addImmobile(widget.immobile);
+
+                  Navigator.of(context).pushAndRemoveUntil(
+                    MaterialPageRoute(builder: (context) => DettaglioImmobile(immobile: widget.immobile)),
+                        (r) => false,
+                  );
                 }else{
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Dati non validi impossibile procedere')),
@@ -253,7 +270,7 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
 
                 if (risultato != null) {
                   setState(() {
-                    widget.colloquio?.anagrafiche.addAll(risultato);
+                    _colloquio.anagrafiche.addAll(risultato);
                   });
                 }              },
               child: const Icon(Icons.add),

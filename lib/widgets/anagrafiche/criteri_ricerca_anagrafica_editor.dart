@@ -52,113 +52,136 @@ class _CriteriRicercaAnagraficaEditorState extends State<CriteriRicercaAnagrafic
                 Text(widget.title)]
           ),
         ),
-        body: Center(
+        body: Align(
+          alignment: Alignment.topCenter,
           // Center is a layout widget. It takes a single child and positions it
           // in the middle of the parent.
           child: Form(
             key: _formKey,
             child: SingleChildScrollView(
                 child:Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
                     children: <Widget>[
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: <Widget>[
-                          Expanded(
-                            // optional flex property if flex is 1 because the default flex is 1
-                            flex: 1,
-                            child: TextFormField(
-                              decoration:const InputDecoration(
-                                  labelText: "Provincia"
+                    Card(
+                      elevation: 4, // Ombra della card
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child:Padding(
+                          padding: EdgeInsets.all(16.0), // Padding interno alla Card
+                          child:Column(children: [Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: <Widget>[
+                              Expanded(
+                                // optional flex property if flex is 1 because the default flex is 1
+                                flex: 1,
+                                child: TextFormField(
+                                  decoration:const InputDecoration(
+                                      labelText: "Provincia"
+                                  ),
+                                  onChanged: (text) {
+                                    widget.criteri.provincia = text;
+                                  },
+                                ),
                               ),
-                              onChanged: (text) {
-                                widget.criteri.provincia = text;
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10.0),
-                          Expanded(
-                            flex: 1,
-                            child: TextFormField(
-                              decoration:const InputDecoration(
-                                  labelText: "Cap"
+                              const SizedBox(width: 10.0),
+                              Expanded(
+                                flex: 1,
+                                child: TextFormField(
+                                  decoration:const InputDecoration(
+                                      labelText: "Cap"
+                                  ),
+                                  onChanged: (text) {
+                                    widget.criteri.cap = text;
+                                  },
+                                ),
                               ),
-                              onChanged: (text) {
-                                widget.criteri.cap = text;
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      TextFormField(
-                        decoration:const InputDecoration(
-                            labelText: "Città"
+                            ],
+                        )]))),
+                      Card(
+                        elevation: 4, // Ombra della card
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
-                        onChanged: (text) {
-                          widget.criteri.citta = text;
-                        },
-                      ),
-                      TextFormField(
-                        decoration:const InputDecoration(
-                            labelText: "Indirizzo"
-                        ),
-                        onChanged: (text) {
-                          widget.criteri.indirizzo = text;
-                        },
-                      ),
-                      TextFormField(
-                        decoration:const InputDecoration(
-                            labelText: "Nome"
-                        ),
-                        onChanged: (text) {
-                          widget.criteri.nome = text;
-                        },
-                      ),
-                      TextFormField(
-                        decoration:const InputDecoration(
-                            labelText: "Cognome"
-                        ),
-                        onChanged: (text) {
-                          widget.criteri.cognome = text;
-                        },
-                      ),
-                      TextFormField(
-                        decoration:const InputDecoration(
-                            labelText: "Ragione sociale"
-                        ),
-                        onChanged: (text) {
-                          widget.criteri.ragioneSociale = text;
-                        },
-                      ),
-                      TextFormField(
-                        decoration:const InputDecoration(
-                            labelText: "Codice fiscale"
-                        ),
-                        onChanged: (text) {
-                          widget.criteri.codiceFiscale = text;
-                        },
-                      ),
-                      DropdownButton<ClasseCliente>(
-                        isExpanded: true,
-                        hint: const Text('Classe cliente'),
-                        onChanged: (ClasseCliente? newValue) {
-                          setState(() {
-                            widget.criteri.classeCliente = newValue;
-                          });
-                        },
-                        items: classeCliente.map((ClasseCliente classeCliente) {
-                          return DropdownMenuItem<ClasseCliente>(
-                            value: classeCliente,
-                            child: Text(
-                              classeCliente.descrizione??"",
-                              style: const TextStyle(color: Colors.black),
-                            ),
-                          );
-                        }).toList(),
-                      ),
-                    ])
+                        child:Padding(
+                            padding: EdgeInsets.all(16.0), // Padding interno alla Card
+                            child:Column(children: [
+                                    TextFormField(
+                                      decoration:const InputDecoration(
+                                          labelText: "Città"
+                                      ),
+                                      onChanged: (text) {
+                                        widget.criteri.citta = text;
+                                      },
+                                    ),
+                                    TextFormField(
+                                      decoration:const InputDecoration(
+                                          labelText: "Indirizzo"
+                                      ),
+                                      onChanged: (text) {
+                                        widget.criteri.indirizzo = text;
+                                      },
+                                    ),
+                                    TextFormField(
+                                      decoration:const InputDecoration(
+                                          labelText: "Nome"
+                                      ),
+                                      onChanged: (text) {
+                                        widget.criteri.nome = text;
+                                      },
+                                    ),
+                                    TextFormField(
+                                      decoration:const InputDecoration(
+                                          labelText: "Cognome"
+                                      ),
+                                      onChanged: (text) {
+                                        widget.criteri.cognome = text;
+                                      },
+                                    ),
+                                    TextFormField(
+                                      decoration:const InputDecoration(
+                                          labelText: "Ragione sociale"
+                                      ),
+                                      onChanged: (text) {
+                                        widget.criteri.ragioneSociale = text;
+                                      },
+                                    ),
+                                    TextFormField(
+                                      decoration:const InputDecoration(
+                                          labelText: "Codice fiscale"
+                                      ),
+                                      onChanged: (text) {
+                                        widget.criteri.codiceFiscale = text;
+                                      },
+                                    )
+                                  ,
+                                DropdownButton<ClasseCliente>(
+                                  isExpanded: true,
+                                  hint: const Text('Classe cliente'),
+                                  onChanged: (ClasseCliente? newValue) {
+                                    setState(() {
+                                      widget.criteri.classeCliente = newValue;
+                                    });
+                                  },
+                                  items: classeCliente.map((ClasseCliente classeCliente) {
+                                    return DropdownMenuItem<ClasseCliente>(
+                                      value: classeCliente,
+                                      child: Text(
+                                        classeCliente.descrizione??"",
+                                        style: const TextStyle(color: Colors.black),
+                                      ),
+                                    );
+                                  }).toList(),
+                                ),
+                            ])
+                        )
+                      )
+                    ])))),
+/*
             ),
           ),
         ),
+*/
         floatingActionButton: FloatingActionButton(
           heroTag: "Cerca",
           onPressed: () async {

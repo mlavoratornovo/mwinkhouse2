@@ -569,6 +569,9 @@ class ObjectBox {
   }
 
   // ColloquioBox
+  int putColloquio(Colloquio colloquio){
+    return colloquioBox.put(colloquio);
+  }
 
   void removeColloquio(int codColloquio){
     colloquioBox.remove(codColloquio);

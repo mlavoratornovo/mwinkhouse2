@@ -46,7 +46,12 @@ class _AnagraficheRicercaListState extends State<AnagraficheRicercaList> {
           color: Colors.red,
         ),
         key: UniqueKey(), //Key('dismissed_$index'),
-        child: Row(
+        child: Card(
+          elevation: 4, // Ombra della card
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child:Row(
           children: <Widget>[
             Checkbox(
               value: _selectedItemsMap.containsKey(anagrafiche[index].codAnagrafica),
@@ -109,7 +114,7 @@ class _AnagraficheRicercaListState extends State<AnagraficheRicercaList> {
                 }),
           ],
         ),
-      );
+      ));
 
   @override
   Widget build(BuildContext context) {
