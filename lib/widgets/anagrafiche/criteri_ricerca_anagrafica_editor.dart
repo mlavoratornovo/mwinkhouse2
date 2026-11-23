@@ -121,7 +121,15 @@ class _CriteriRicercaAnagraficaEditorState extends State<CriteriRicercaAnagrafic
                                       onChanged: (text) {
                                         widget.criteri.indirizzo = text;
                                       },
-                                    ),
+                                    )]))),
+                      Card(
+                          elevation: 4, // Ombra della card
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child:Padding(
+                              padding: EdgeInsets.all(16.0), // Padding interno alla Card
+                              child:Column(children: [
                                     TextFormField(
                                       decoration:const InputDecoration(
                                           labelText: "Nome"
@@ -153,8 +161,16 @@ class _CriteriRicercaAnagraficaEditorState extends State<CriteriRicercaAnagrafic
                                       onChanged: (text) {
                                         widget.criteri.codiceFiscale = text;
                                       },
-                                    )
-                                  ,
+                                    )]))),
+                      Card(
+                          elevation: 4, // Ombra della card
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child:Padding(
+                              padding: EdgeInsets.all(16.0), // Padding interno alla Card
+                              child:Column(children: [
+
                                 DropdownButton<ClasseCliente>(
                                   isExpanded: true,
                                   hint: const Text('Classe cliente'),

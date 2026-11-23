@@ -93,19 +93,21 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
         body: Container(
           // Center is a layout widget. It takes a single child and positions it
           // in the middle of the parent.
-          child: Card(
-            elevation: 4, // Ombra della card
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(16.0), // Padding interno alla Card
-              child:Form(
+          child: Form(
                 key: _formKey,
                 child: SingleChildScrollView(
                     child:Column(
-                        children: <Widget>[
-                          DropdownButtonFormField<TipologiaColloquio>(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: <Widget>[Card(
+                      elevation: 4, // Ombra della card
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Padding(
+                          padding: EdgeInsets.all(16.0), // Padding interno alla Card
+                          child:Column(
+                              children:<Widget>[
+                              DropdownButtonFormField<TipologiaColloquio>(
                             isExpanded: true,
                             hint: const Text('Tipologia Colloquio'),
                             validator: (value) => value == null ? 'Tipologia colloquio obbligatorio' : null,
@@ -158,7 +160,15 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                               _colloquio.luogoIncontro = text;
                             },
                             initialValue: _colloquio.luogoIncontro ?? "",
-                          ),
+                          )]))),
+                  Card(
+                    elevation: 4, // Ombra della card
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                        padding: EdgeInsets.all(16.0), // Padding interno alla Card
+                        child:
                           TextFormField(
                             maxLines: 5,
                             minLines: 3,
@@ -169,7 +179,16 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                               _colloquio.descrizione = text;
                             },
                             initialValue: _colloquio.descrizione ?? "",
-                          ),
+                          ))),
+                  Card(
+                    elevation: 4, // Ombra della card
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Padding(
+                        padding: EdgeInsets.all(16.0), // Padding interno alla Card
+                        child:Column(
+                          children:<Widget>[
                           TextFormField(
                             maxLines: 5,
                             minLines: 3,
@@ -191,7 +210,7 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                               _colloquio.commentoCliente = text;
                             },
                             initialValue: _colloquio.commentoCliente,
-                          ),
+                          )]))),
                           Divider(
                             color: Colors.grey,       // Colore della linea
                             thickness: 2,             // Spessore della linea (in pixel)
@@ -199,16 +218,19 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                             endIndent: 20,           // Spazio vuoto alla fine (destra)
                             height: 40,              // Spazio totale (incluso il vuoto sopra/sotto) occupato dal widget
                           ),
+                    Card(
+                      elevation: 4, // Ombra della card
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Padding(
+                          padding: EdgeInsets.all(16.0), // Padding interno alla Card
+                          child:Column(
+                              children:<Widget>[
                           Text('Anagrafiche'),
                           for (var anagrafica in _colloquio.anagrafiche)
                             Row(
                               children: [
-                                Expanded(
-                                  child: Text(
-                                    '${anagrafica.cognome}  ${anagrafica.nome}',
-                                    style: const TextStyle(fontSize: 16),
-                                  ),
-                                ),
                                 IconButton(
                                   icon: const Icon(Icons.delete, color: Colors.red),
                                   onPressed: () {
@@ -217,15 +239,19 @@ class _DettaglioColloquioImmobileState extends State<DettaglioColloquioImmobile>
                                     });
                                   },
                                 ),
+                                Expanded(
+                                  child: Text(
+                                    '${anagrafica.cognome}  ${anagrafica.nome}',
+                                    style: const TextStyle(fontSize: 16),
+                                  ),
+                                ),
                               ],
-                            )
+                            )])))
 
                   ])
                 ),
               ),
             ),
-          ),
-        ),
         floatingActionButton: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisSize: MainAxisSize.max,
