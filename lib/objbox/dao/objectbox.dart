@@ -758,6 +758,7 @@ class ObjectBox {
     // Map it to a list of tasks to be used by a StreamBuilder.
         .map((query) => query.find());
   }
+
   // AnagraficaBox
 
   static void _putAnagraficaInTx(Store store, List<Anagrafica> anagrafica) =>

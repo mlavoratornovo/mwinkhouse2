@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../objbox/models/Anagrafica.dart';
+import 'criteri_ricerca_anagrafica_editor.dart';
 import 'dettaglio_anagrafica.dart';
 
 import '../../constants.dart';
@@ -166,6 +167,21 @@ class _AnagraficheListState extends State<AnagraficheList> {
               ),
               Text(widget.title)]
         ),
+        actions: [
+          PopupMenuButton(itemBuilder: (context)=>const [
+            PopupMenuItem(value:0, child: Text('Ricerca')),
+          ],
+              onSelected: (result) {
+                if (result == 0) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) =>
+                        CriteriRicercaAnagraficaEditor()
+                    ),
+                  );
+                }
+              }
+          )],
 
       ),
       body: Center(
